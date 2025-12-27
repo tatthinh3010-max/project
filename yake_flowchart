@@ -1,0 +1,22 @@
+// YAKE Algorithm Pipeline
+digraph {
+	rankdir=LR
+	A [label="Input Text" fillcolor=lightyellow shape=note style=filled]
+	B [label="Pre-processing
+(Tokenization & Stopwords)" shape=box]
+	C [label="Feature Extraction
+(5 Statistical Features)" fillcolor=lightblue shape=component style=filled]
+	D [label="Term Scoring S(w)
+(Lower is better)" shape=ellipse]
+	E [label="n-gram Generation
+(Candidate Phrases)" shape=box]
+	F [label="Deduplication
+(Levenshtein Distance)" fillcolor=lightgrey shape=diamond style=filled]
+	G [label="Final Keywords List" fillcolor=lightgreen shape=folder style=filled]
+	A -> B
+	B -> C [label=" Terms "]
+	C -> D [label=" Features "]
+	D -> E [label=" Weights "]
+	E -> F [label=" Candidates "]
+	F -> G [label=" Top-K "]
+}
